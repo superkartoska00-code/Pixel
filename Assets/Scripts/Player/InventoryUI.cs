@@ -52,20 +52,36 @@ public class InventoryUI : MonoBehaviour
 
             InventorySlot slot = inventory.slots[i];
 
-            if (slot.tile != null)
+            if (slot.tile != null || slot.toolType != ToolType.None)
             {
-                Tile tile = slot.tile as Tile;
+                Sprite sprite = slot.icon;
 
-                if (tile != null && itemIcons[i] != null)
+                if (sprite == null && slot.tile != null)
                 {
-                    itemIcons[i].sprite = tile.sprite;
-                    itemIcons[i].enabled = true;
+                    Tile tile = slot.tile as Tile;
+
+                    if (tile != null)
+                        sprite = tile.sprite;
+                }
+
+                if (itemIcons[i] != null)
+                {
+                    itemIcons[i].sprite = sprite;
+                    itemIcons[i].enabled = sprite != null;
                 }
 
                 if (countTexts[i] != null)
                 {
-                    countTexts[i].text = slot.count.ToString();
-                    countTexts[i].enabled = true;
+                    if (slot.toolType != ToolType.None)
+                    {
+                        countTexts[i].text = "";
+                        countTexts[i].enabled = false;
+                    }
+                    else
+                    {
+                        countTexts[i].text = slot.count.ToString();
+                        countTexts[i].enabled = true;
+                    }
                 }
             }
             else

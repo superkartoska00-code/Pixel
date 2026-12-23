@@ -113,8 +113,24 @@ public class WorldGenerator : MonoBehaviour
         return tile;
     }
 
+    // ==================================
+    // ГЕНЕРАЦИЯ МИРА
+    // ==================================
+
     public void GenerateWorld()
     {
+        if (groundTilemap == null)
+        {
+            Debug.LogError("Не назначен Ground Tilemap!");
+            return;
+        }
+
+        if (worldWidth < 10)
+        {
+            Debug.LogError("Ширина мира должна быть не меньше 10!");
+            return;
+        }
+
         groundTilemap.ClearAllTiles();
 
         surfaceHeights = new int[worldWidth];
@@ -122,18 +138,60 @@ public class WorldGenerator : MonoBehaviour
         // Создаём поверхность и подземный массив
         for (int x = 0; x < worldWidth; x++)
         {
-            float noise = Mathf.PerlinNoise(
-                (x + seed) * terrainScale,
+            // Большие формы рельефа
+            float largeNoise = Mathf.PerlinNoise(
+                (x + seed) * terrainScale * 0.4f,
                 seed * 0.001f
             );
 
-            int surfaceHeight = baseHeight +
-                Mathf.RoundToInt(noise * heightVariation);
+            // Средние неровности
+            float mediumNoise = Mathf.PerlinNoise(
+                (x + seed) * terrainScale * 1.5f,
+                seed * 0.002f
+            );
+
+            // Мелкие детали поверхности
+            float detailNoise = Mathf.PerlinNoise(
+                (x + seed) * terrainScale * 4f,
+                seed * 0.003f
+            );
+
+            // Определяем характер местности
+            float regionNoise = Mathf.PerlinNoise(
+                (x + seed) * terrainScale * 0.15f,
+                seed * 0.004f
+            );
+
+            // Сила холмов на конкретном участке
+            float hillFactor = Mathf.Lerp(
+                0.5f,
+                1.5f,
+                regionNoise
+            );
+
+            // Итоговая высота поверхности
+            float finalHeight =
+                baseHeight +
+                (largeNoise - 0.5f) *
+                heightVariation * 2.5f * hillFactor +
+
+                (mediumNoise - 0.5f) *
+                heightVariation * 0.5f +
+
+                (detailNoise - 0.5f) *
+                heightVariation * 0.2f;
+
+            int surfaceHeight = Mathf.Max(
+                8,
+                Mathf.RoundToInt(finalHeight)
+            );
 
             surfaceHeights[x] = surfaceHeight;
 
+            // Заполняем землю
             for (int y = 0; y < surfaceHeight; y++)
             {
+                // Естественные пещеры
                 if (generateCaves &&
                     y > 2 &&
                     y < surfaceHeight - 5)
@@ -149,12 +207,21 @@ public class WorldGenerator : MonoBehaviour
 
                 Tile tile;
 
+                // Верхний слой
                 if (y == surfaceHeight - 1)
+                {
                     tile = grassTile;
+                }
+                // Земля под травой
                 else if (y >= surfaceHeight - 5)
+                {
                     tile = dirtTile;
+                }
+                // Камень в глубине
                 else
+                {
                     tile = stoneTile;
+                }
 
                 groundTilemap.SetTile(
                     new Vector3Int(x, y, 0),
@@ -163,20 +230,20 @@ public class WorldGenerator : MonoBehaviour
             }
         }
 
-        // Создаём заброшенные шахты
+        // Генерируем заброшенные шахты
         if (generateMines)
             GenerateMines();
 
-        // Генерируем скопления руд
+        // Генерируем рудные жилы
         if (generateOres)
             GenerateOres();
 
-        Debug.Log("Мир с шахтами и рудными жилами создан!");
+        Debug.Log("Мир успешно сгенерирован!");
     }
 
-    // ==============================
+    // ==================================
     // ЗАБРОШЕННЫЕ ШАХТЫ
-    // ==============================
+    // ==================================
 
     private void GenerateMines()
     {
@@ -222,7 +289,9 @@ public class WorldGenerator : MonoBehaviour
         }
     }
 
-    private void CreateMine(int centerX, System.Random random)
+    private void CreateMine(
+        int centerX,
+        System.Random random)
     {
         int surfaceY = surfaceHeights[centerX];
 
@@ -241,11 +310,12 @@ public class WorldGenerator : MonoBehaviour
             depth
         );
 
-        int direction = random.Next(0, 2) == 0 ? -1 : 1;
+        int direction =
+            random.Next(0, 2) == 0 ? -1 : 1;
 
         int length = random.Next(
-            tunnelLength - 4,
-            tunnelLength + 5
+            Mathf.Max(1, tunnelLength - 4),
+            Mathf.Max(2, tunnelLength + 5)
         );
 
         // Главный тоннель
@@ -267,7 +337,8 @@ public class WorldGenerator : MonoBehaviour
         );
 
         // Дополнительный проход
-        int branchX = centerX + direction * (length / 3);
+        int branchX =
+            centerX + direction * (length / 3);
 
         CarveTunnel(
             branchX,
@@ -294,7 +365,9 @@ public class WorldGenerator : MonoBehaviour
             {
                 int tileY = startY - y;
 
-                if (x < 0 || x >= worldWidth || tileY < 0)
+                if (x < 0 ||
+                    x >= worldWidth ||
+                    tileY < 0)
                     continue;
 
                 groundTilemap.SetTile(
@@ -305,35 +378,47 @@ public class WorldGenerator : MonoBehaviour
         }
     }
 
-    // ==============================
+    // ==================================
     // ГЕНЕРАЦИЯ РУД
-    // ==============================
+    // ==================================
 
     private void GenerateOres()
     {
-        System.Random random = new System.Random(seed + 100);
+        System.Random random =
+            new System.Random(seed + 100);
 
         GenerateOreVeins(
-            copperTile, copperVeins,
-            5, 17, 4, 7, random
+            copperTile,
+            copperVeins,
+            5, 17,
+            4, 7,
+            random
         );
 
         GenerateOreVeins(
-            ironTile, ironVeins,
-            10, 25, 3, 6, random
+            ironTile,
+            ironVeins,
+            10, 25,
+            3, 6,
+            random
         );
 
         GenerateOreVeins(
-            silverTile, silverVeins,
-            17, 32, 2, 5, random
+            silverTile,
+            silverVeins,
+            17, 32,
+            2, 5,
+            random
         );
 
         GenerateOreVeins(
-            platinumTile, platinumVeins,
-            25, 100, 1, 4, random
+            platinumTile,
+            platinumVeins,
+            25, 100,
+            1, 4,
+            random
         );
     }
-
 
     private void GenerateOreVeins(
         Tile oreTile,
@@ -344,37 +429,64 @@ public class WorldGenerator : MonoBehaviour
         int maxSize,
         System.Random random)
     {
-        if (oreTile == null || veinCount <= 0 || worldWidth < 5)
+        if (oreTile == null ||
+            veinCount <= 0 ||
+            worldWidth < 5)
             return;
 
         for (int vein = 0; vein < veinCount; vein++)
         {
-            int startX = random.Next(2, worldWidth - 2);
+            int startX = random.Next(
+                2,
+                worldWidth - 2
+            );
 
-            int maxPossibleDepth = surfaceHeights[startX] - 2;
-            int depthLimit = Mathf.Min(maxDepth, maxPossibleDepth);
+            int maxPossibleDepth =
+                surfaceHeights[startX] - 2;
+
+            int depthLimit = Mathf.Min(
+                maxDepth,
+                maxPossibleDepth
+            );
 
             if (depthLimit < minDepth)
                 continue;
 
-            int depth = random.Next(minDepth, depthLimit + 1);
-            int startY = surfaceHeights[startX] - depth;
+            int depth = random.Next(
+                minDepth,
+                depthLimit + 1
+            );
 
-            int targetSize = random.Next(minSize, maxSize + 1);
+            int startY =
+                surfaceHeights[startX] - depth;
 
-            List<Vector3Int> frontier = new List<Vector3Int>();
-            HashSet<Vector3Int> visited = new HashSet<Vector3Int>();
+            int targetSize = random.Next(
+                minSize,
+                maxSize + 1
+            );
 
-            Vector3Int startPosition = new Vector3Int(startX, startY, 0);
+            List<Vector3Int> frontier =
+                new List<Vector3Int>();
+
+            HashSet<Vector3Int> visited =
+                new HashSet<Vector3Int>();
+
+            Vector3Int startPosition =
+                new Vector3Int(startX, startY, 0);
 
             frontier.Add(startPosition);
 
             int placed = 0;
 
-            while (frontier.Count > 0 && placed < targetSize)
+            while (frontier.Count > 0 &&
+                   placed < targetSize)
             {
-                int index = random.Next(frontier.Count);
-                Vector3Int position = frontier[index];
+                int index = random.Next(
+                    frontier.Count
+                );
+
+                Vector3Int position =
+                    frontier[index];
 
                 frontier.RemoveAt(index);
 
@@ -386,24 +498,32 @@ public class WorldGenerator : MonoBehaviour
                     position.y < 1)
                     continue;
 
-                if (groundTilemap.GetTile(position) != stoneTile)
+                // Руда заменяет только камень
+                if (groundTilemap.GetTile(position)
+                    != stoneTile)
                     continue;
 
-                groundTilemap.SetTile(position, oreTile);
+                groundTilemap.SetTile(
+                    position,
+                    oreTile
+                );
+
                 placed++;
 
-                // Добавляем соседние клетки для роста жилы
+                // Соседние клетки для роста жилы
                 Vector3Int[] directions =
                 {
-                Vector3Int.right,
-                Vector3Int.left,
-                Vector3Int.up,
-                Vector3Int.down
-            };
+                    Vector3Int.right,
+                    Vector3Int.left,
+                    Vector3Int.up,
+                    Vector3Int.down
+                };
 
-                foreach (Vector3Int direction in directions)
+                foreach (Vector3Int direction
+                         in directions)
                 {
-                    Vector3Int neighbor = position + direction;
+                    Vector3Int neighbor =
+                        position + direction;
 
                     if (!visited.Contains(neighbor) &&
                         random.NextDouble() < 0.75)
