@@ -957,7 +957,7 @@ Camera:
   far clip plane: 1000
   field of view: 34
   orthographic: 1
-  orthographic size: 8.65625
+  orthographic size: 12.140625
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -3096,7 +3096,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -1616807046021701820, guid: 1c9b0e4600e4cca4b9eb3caa66e31bdf, type: 3}
+  m_Sprite: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -3104,7 +3104,7 @@ SpriteRenderer:
   m_Size: {x: 0.22, y: 0.3}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
+  m_WasSpriteAssigned: 0
   m_SpriteSortPoint: 0
 --- !u!4 &1738232239
 Transform:
@@ -3139,7 +3139,7 @@ MonoBehaviour:
   jumpForce: 12
   groundLayer:
     serializedVersion: 2
-    m_Bits: 8
+    m_Bits: 9
   groundCheck: {fileID: 790190070}
 --- !u!50 &1738232241
 Rigidbody2D:
@@ -3206,7 +3206,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 2.26, y: 2.87}
+    oldSize: {x: 1.93, y: 3.24}
     newSize: {x: 0.22, y: 0.3}
     adaptiveTilingThreshold: 0.5
     drawMode: 0

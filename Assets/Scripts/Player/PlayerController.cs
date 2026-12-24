@@ -11,6 +11,7 @@ public class PlayerController : MonoBehaviour
 
     private Rigidbody2D rb;
     private GrapplingHook grapplingHook;
+    private Animator animator;
 
     private bool isGrounded;
     private float horizontal;
@@ -19,13 +20,13 @@ public class PlayerController : MonoBehaviour
     {
         rb = GetComponent<Rigidbody2D>();
         grapplingHook = GetComponent<GrapplingHook>();
+        animator = GetComponent<Animator>();
     }
 
     void Update()
     {
         horizontal = Input.GetAxisRaw("Horizontal");
 
-        // Пока используем крюк, не прыгаем
         if (grapplingHook != null && grapplingHook.IsHooked)
             return;
 
@@ -38,8 +39,12 @@ public class PlayerController : MonoBehaviour
             );
         }
 
+        // Запуск анимации прыжка
         if (Input.GetKeyDown(KeyCode.Space) && isGrounded)
         {
+            if (animator != null)
+                animator.SetTrigger("Jump");
+
             rb.linearVelocity = new Vector2(
                 rb.linearVelocity.x,
                 jumpForce
@@ -49,7 +54,6 @@ public class PlayerController : MonoBehaviour
 
     void FixedUpdate()
     {
-        // Не мешаем крюку притягивать игрока
         if (grapplingHook != null && grapplingHook.IsHooked)
             return;
 
