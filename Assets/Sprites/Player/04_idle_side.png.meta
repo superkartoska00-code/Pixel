@@ -1,19 +1,10 @@
 fileFormatVersion: 2
-guid: 8ada4d1b99380f942b927658b3998718
+guid: d119941e15eefe944830b524a463873c
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 5808203975469828310
-    second: Test_animation_0
-  - first:
-      213: 8626986608038380331
-    second: Test_animation_1
-  - first:
-      213: 7107944365420723438
-    second: Test_animation_2
-  - first:
-      213: 91087855478032627
-    second: Test_animation_3
+      213: 7101062098142760862
+    second: 04_idle_side_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -109,13 +100,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Test_animation_0
+      name: 04_idle_side_0
       rect:
         serializedVersion: 2
-        x: 0
-        y: 16
-        width: 12
-        height: 16
+        x: 7
+        y: 7
+        width: 199
+        height: 326
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -124,74 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 6d804e41eb2ea9050800000000000000
-      internalID: 5808203975469828310
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Test_animation_1
-      rect:
-        serializedVersion: 2
-        x: 0
-        y: 0
-        width: 12
-        height: 16
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: b230e2ebc9639b770800000000000000
-      internalID: 8626986608038380331
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Test_animation_2
-      rect:
-        serializedVersion: 2
-        x: 16
-        y: 16
-        width: 12
-        height: 16
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: eec3428adbd74a260800000000000000
-      internalID: 7107944365420723438
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Test_animation_3
-      rect:
-        serializedVersion: 2
-        x: 16
-        y: 0
-        width: 12
-        height: 16
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 3f8ce150ceb934100800000000000000
-      internalID: 91087855478032627
+      spriteID: e9f0acfea5a0c8260800000000000000
+      internalID: 7101062098142760862
       vertices: []
       indices: 
       edges: []
@@ -210,10 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Test_animation_0: 5808203975469828310
-      Test_animation_1: 8626986608038380331
-      Test_animation_2: 7107944365420723438
-      Test_animation_3: 91087855478032627
+      04_idle_side_0: 7101062098142760862
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
